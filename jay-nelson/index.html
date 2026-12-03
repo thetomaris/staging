@@ -243,8 +243,8 @@ body[data-zone="night"] #scorch{opacity:0!important}
 .rows li{display:grid;grid-template-columns:90px 1fr 1fr;gap:clamp(16px,3vw,48px);padding:36px 0;border-bottom:1px solid var(--nrule)}
 .rows .k{font-family:var(--sten);font-size:28px;color:var(--glow);line-height:1}
 .rows b{font-family:var(--disp);font-weight:600;font-size:clamp(26px,2.4vw,40px);line-height:1;text-transform:uppercase}
-.rows span{color:var(--nmute);padding-top:4px}
-@media (max-width:860px){.rows li{grid-template-columns:56px 1fr}.rows span{grid-column:2}}
+.rows span:not(.k){color:var(--nmute);padding-top:4px}
+@media (max-width:860px){.rows li{grid-template-columns:48px 1fr;row-gap:12px}.rows .k{grid-column:1;grid-row:1}.rows b{grid-column:2;grid-row:1}.rows span:not(.k){grid-column:2}}
 
 /* ---------- burnout ---------- */
 #burnout{overflow:hidden}
