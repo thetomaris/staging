@@ -4,7 +4,7 @@
 
 :root {
   --ink: #161714;
-  --muted: #676a62;
+  --muted: #4f524b;
   --soft: #a7aaa0;
   --paper: #fbfaf6;
   --sand: #f1efe7;
@@ -247,7 +247,7 @@ section.forest .soft { color: rgba(255, 255, 255, 0.38); }
 .offer:hover::before { transform: scaleY(1); }
 .offer .no { font-size: 14px; color: var(--muted); }
 .offer h3 { font-size: clamp(1.9rem, 4vw, 3.4rem); letter-spacing: -0.035em; line-height: 1; }
-.offer p { margin: 0; color: var(--muted); font-size: 16px; }
+.offer p { margin: 0; color: var(--muted); font-size: 17px; }
 .offer .go { font-size: 28px; transition: transform .35s var(--ease); justify-self: end; }
 .offer:hover .go { transform: translateX(6px); }
 .offer .for { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
@@ -352,7 +352,7 @@ section.forest .soft { color: rgba(255, 255, 255, 0.38); }
 .sand .tile { background: var(--paper); }
 .tile .k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
 .tile h3 { margin-bottom: 12px; }
-.tile p { margin: 0; color: var(--muted); font-size: 16px; }
+.tile p { margin: 0; color: var(--muted); font-size: 17px; }
 .tile .big { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
 @media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } }
 
@@ -614,3 +614,34 @@ section.forest .soft { color: rgba(255, 255, 255, 0.38); }
 .offer .tag { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: var(--leaf); color: var(--ink); padding: 4px 10px; border-radius: 2px; }
 .offer .tag.soft { background: transparent; box-shadow: inset 0 0 0 1px var(--leaf); }
 .offer.main h3 { font-size: clamp(2rem, 3.6vw, 3rem); }
+
+/* ---------- V5 · 04.12.2026: Feedback Homepage-Diskussion ---------- */
+
+/* C2: Oberzeile mit Abstand zur Navigation */
+.hero-split { padding-top: clamp(44px, 5vw, 72px); }
+.hero-split .eyebrow { line-height: 1.4; }
+
+/* Vertrauenszeile unter dem Handlungsaufruf */
+.trust { margin: 18px 0 0; font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
+
+/* A3: Zahlenband direkt unter dem Hero */
+section.numbers-band { padding: clamp(40px, 5vw, 64px) 0; }
+.numbers-band .numbers { margin-top: 0; }
+.numbers.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .numbers.three { grid-template-columns: 1fr 1fr 1fr; gap: 16px; } .numbers.three strong { font-size: 2.4rem; } .numbers.three div { font-size: 14px; } }
+@media (max-width: 520px) { .numbers.three { grid-template-columns: 1fr; row-gap: 24px; } }
+
+/* Andreas: die drei Schritte in Großbuchstaben */
+.sl-step h3 { text-transform: uppercase; letter-spacing: 0.01em; }
+
+/* Allparteilichkeit */
+.allpart { grid-column: 1 / -1; margin: clamp(32px, 4vw, 48px) 0 0; padding-left: 16px; border-left: 3px solid var(--leaf); font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.35; max-width: 40ch; color: var(--ink); }
+
+/* B2: Häufige Fragen */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -0.015em; line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-weight: 400; font-size: 1.4em; line-height: 0.9; color: var(--leaf); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 24px; max-width: 38em; color: var(--muted); }

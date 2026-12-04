@@ -1,4 +1,4 @@
-// Scroll-Storyline: ein Elfer zieht die grüne Spur über die Stationen Übernehmen, Hochfahren, Übergeben.
+// Scroll-Storyline: ein Elfer zieht die grüne Spur über die Stationen Übernehmen, Hochfahren, Weitergeben.
 // Fahrt, Räder und Spur laufen als CSS-Animation (native Scroll-Timeline, sonst per Animations-Zeitpunkt).
 // Das Skript schaltet nur Texte, Punkte und Speedlines.
 (() => {
