@@ -25,10 +25,10 @@
   --sten:"Saira Stencil One", "Barlow Condensed", sans-serif;
   --gutter:clamp(22px, 6vw, 120px);
   --max:1280px;
-  --fg:var(--ink); --navbg:rgba(235,228,210,.94);
+  --fg:var(--ink); --navbg:var(--paper);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-body[data-zone="night"]{--fg:var(--nfg);--navbg:rgba(18,18,14,.92)}
+body[data-zone="night"]{--fg:var(--nfg);--navbg:rgb(18,18,14)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -199,7 +199,16 @@ body[data-zone="night"] #scorch{opacity:0!important}
 /* ---------- story ---------- */
 #story-in{height:260vh}
 #story-in .stage{position:sticky;top:0}
-.story-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gutter);color:var(--nfg);z-index:1}
+.story-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gutter);pointer-events:none}
+/* same trick as the hero: "difference" colours read as ink on paper and light on the dark, pixel by pixel */
+.story-title .bl{color:rgb(206,200,187);mix-blend-mode:difference}
+.story-title .label{color:rgb(149,146,147);mix-blend-mode:difference}
+.story-title .label .n{color:rgb(206,200,187)}
+.story-title .label::before{background:rgb(160,147,160)}
+.story-title .meta{color:rgb(149,146,147);border-top-color:rgb(206,200,187);mix-blend-mode:difference}
+.story-title .meta b{color:rgb(206,200,187)}
+.story-title .yr{color:var(--ember);transition:color .6s}
+.story-title.lit .yr{color:var(--glow)}
 .story-title .inner{max-width:var(--max);margin:0 auto;width:100%}
 .meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;line-height:2.1;color:var(--nmute);border-top:4px solid var(--nfg);padding-top:16px;text-transform:uppercase}
 .meta b{font-weight:400;color:var(--nfg);display:inline-block;width:84px}
@@ -248,7 +257,7 @@ body[data-zone="night"] #scorch{opacity:0!important}
 
 /* ---------- burnout ---------- */
 #burnout{overflow:hidden}
-.lens{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle 300px at var(--mx,-600px) var(--my,-600px), rgba(216,71,26,.24), rgba(255,140,60,.07) 45%, transparent 75%);mix-blend-mode:multiply}
+.lens{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle 300px at var(--mx,-600px) var(--my,-600px), rgba(216,71,26,.24), rgba(255,140,60,.07) 45%, transparent 75%);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent)}
 #burnout .wrap{position:relative;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(110px,18vh,200px) 0 0;border-top:4px solid var(--ink)}
 .stats > div{padding:36px 30px 0 0}
@@ -284,6 +293,19 @@ body[data-zone="night"] #scorch{opacity:0!important}
 .steps b{font-family:var(--disp);font-weight:600;font-size:clamp(26px,2.3vw,38px);line-height:1;text-transform:uppercase}
 .steps span{color:var(--ink-2)}
 @media (max-width:760px){.steps li{grid-template-columns:56px 1fr}.steps span{grid-column:2}}
+.callbox{margin-top:clamp(60px,9vh,100px);display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;border:2px solid var(--ink);padding:clamp(26px,3.4vw,48px)}
+.callbox h3{margin:14px 0 12px;line-height:1}
+.callbox p.mute{margin:0;max-width:46ch}
+@media (max-width:760px){.callbox{grid-template-columns:1fr}}
+.callrow{margin-top:5vh}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.preorder{margin-top:clamp(40px,6vh,70px);border-top:4px solid var(--nfg);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 34px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nmute)}
+.preorder b{color:var(--nfg);font-weight:500}
+form.wait{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;max-width:40rem}
+form.wait input{flex:1 1 240px;min-width:0;font-family:var(--sans);font-size:18px;padding:12px 2px;border:0;border-bottom:2px solid var(--nfg);background:transparent;color:var(--nfg);border-radius:0;outline:none}
+form.wait input::placeholder{color:var(--nmute)}
+form.wait input:focus{border-bottom-color:var(--glow)}
+.waitmsg{flex-basis:100%;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--nmute);min-height:1.4em;margin:0}
 .testi{margin:clamp(150px,26vh,280px) 0 0;max-width:62rem}
 .testi blockquote{margin:0;padding:0}
 .testi .display{line-height:1;margin:0 0 6vh}
@@ -477,7 +499,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
       <li class="fade"><b>Strategic planning off-site</b><span>For leadership teams and public organizations.</span><em>1 day</em></li>
       <li class="fade"><b>Podcasts and panels</b><span>Guest appearances.</span><em>Virtual or in person</em></li>
     </ul>
-    <div class="ctas" style="margin-top:clamp(70px,10vh,120px)"><a class="btn" href="#contact">Check availability</a></div>
+    <div class="ctas" style="margin-top:clamp(70px,10vh,120px)"><a class="btn js-call" href="#contact">Check availability</a></div>
   </div>
 </section>
 
@@ -573,19 +595,19 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
   </g>
   <path d="M0 390 C 300 380, 620 392, 900 372 C 1100 360, 1300 376, 1440 368" fill="none" stroke="url(#rim2)" stroke-width="2" opacity=".6"/>
 </svg></div>
+    <canvas class="paperc" id="storyPaper" aria-hidden="true"></canvas>
+    <canvas class="fxc" id="storyFx" aria-hidden="true"></canvas>
     <div class="story-title">
       <div class="inner grid12">
         <div class="c1-8">
-          <p class="label" style="color:var(--nmute)"><span class="n" style="color:var(--nfg)">04</span>The story</p>
-          <h2 class="display d-xxl">March 23, <em style="color:var(--glow)">1994.</em></h2>
+          <p class="label"><span class="n">04</span>The story</p>
+          <h2 class="display d-xxl"><span class="bl">March 23,</span> <em class="yr">1994.</em></h2>
         </div>
         <div class="c9-12" style="align-self:end">
           <div class="meta"><b>Place</b>Pope Air Force Base<br><b>Type</b>Proficiency jump<br><b>Sky</b>Carolina blue</div>
         </div>
       </div>
     </div>
-    <canvas class="paperc" id="storyPaper" aria-hidden="true"></canvas>
-    <canvas class="fxc" id="storyFx" aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -732,7 +754,15 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
     <div class="c5-12">
       <h2 class="display d-xl rise">The book is in <em>the works.</em></h2>
       <p class="lede fade" style="margin-top:clamp(50px,8vh,90px)">The full story of March 23, 1994, and the long road back. Jay is putting it on paper.</p>
-      <div class="ctas fade" style="margin-top:6vh"><a class="btn" href="mailto:judsonpnelson@gmail.com?subject=Book%20updates">Get a note when it's out</a><a class="btn ghost" href="https://www.linkedin.com/in/jay-nelson-5158aa31/" target="_blank" rel="noopener">Follow Jay on LinkedIn</a></div>
+      <div class="preorder fade" id="preorder" hidden><span id="poFormat"></span><span id="poDate"></span></div>
+      <div class="ctas fade" id="poCtas" style="margin-top:4vh" hidden><a class="btn" id="poBtn" href="#" target="_blank" rel="noopener">Pre-order the book</a></div>
+      <form class="wait fade" id="waitForm" style="margin-top:6vh" novalidate>
+        <label class="sr" for="waitEmail">Your email</label>
+        <input id="waitEmail" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+        <button class="btn" type="submit" id="waitBtn">Join the waitlist</button>
+        <p class="waitmsg" id="waitmsg" aria-live="polite">You get one email when the book is out.</p>
+      </form>
+      <p class="fade" style="margin-top:3vh"><a class="btn ghost" href="https://www.linkedin.com/in/jay-nelson-5158aa31/" target="_blank" rel="noopener">Follow Jay on LinkedIn</a></p>
     </div>
   </div>
 </section>
@@ -763,6 +793,14 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
       <li class="fade"><b>We prepare together.</b><span>I learn about your audience, so the talk fits them.</span></li>
       <li class="fade"><b>I deliver, and we follow up.</b><span>So it doesn't end when the room empties.</span></li>
     </ol>
+    <div class="callbox fade" id="callbox">
+      <div>
+        <p class="label">Step one</p>
+        <h3 class="display d-l" id="callHead">Pick a time to talk.</h3>
+        <p class="mute" id="callSub">Choose a slot in my calendar. The invite lands in your inbox right away.</p>
+      </div>
+      <div class="ctas"><a class="btn js-call" href="#contact" id="callBtn">Pick a time</a><a class="btn ghost" href="#contact" id="callAlt">Send a message instead</a></div>
+    </div>
     <figure class="testi fade">
       <p class="label">Running on Empty · workshop participant</p>
       <blockquote>
@@ -784,6 +822,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
         <h2 class="display d-xl rise">Tell me about <em>your event.</em></h2>
         <p class="lede" style="margin-top:6vh">I read every message myself, and I'll answer within a few days.</p>
         <p class="mute">Or write to <a href="mailto:judsonpnelson@gmail.com">judsonpnelson@gmail.com</a></p>
+        <p class="callrow js-callrow" hidden><a class="btn ghost js-call" href="#contact">Rather talk? Pick a time</a></p>
       </div>
       <div class="c7-12">
         <form class="contact" id="contactForm">
@@ -813,6 +852,22 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
   </div>
 </footer>
 
+<script>
+/* =========================================================
+   SETTINGS: the only lines to fill in. Leave a value empty ('')
+   and the site falls back to email.
+   ========================================================= */
+const SITE = {
+  calendly: '',        // Jay's Calendly event link, e.g. 'https://calendly.com/jay-nelson/intro-call'
+  preorder: {
+    url: '',           // Stripe Payment Link, e.g. 'https://buy.stripe.com/...'
+    price: '',         // e.g. '$24.95'
+    date: '',          // e.g. 'Spring 2027'
+    format: ''         // e.g. 'Signed hardcover'
+  },
+  waitlist: ''         // optional form endpoint (Kit, Mailchimp, Formspree). Empty = email to Jay
+};
+</script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -872,7 +927,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
       canvas.width = cw; canvas.height = ch;
       cc.fillStyle = `rgb(${PAPER})`; cc.fillRect(0,0,cw,ch);
       const n = fbm(cw, ch, [[cw/4,.5],[cw/18,.3],[5,.2]]), id = cc.getImageData(0,0,cw,ch), d = id.data;
-      for (let i = 0, j = 0; i < n.length; i++, j += 4){ const v = 1 + .06*(n[i]-.5) + (Math.random()-.5)*.03; d[j]*=v; d[j+1]*=v; d[j+2]*=v*.98; }
+      for (let i = 0, j = 0; i < n.length; i++, j += 4){ const w = o.tex ? o.tex(((i/cw)|0), ch) : 1, v = 1 + w*(.06*(n[i]-.5) + (Math.random()-.5)*.03); d[j]*=v; d[j+1]*=v; d[j+2]*=1 + (v-1)*.98 - .02*w; }
       cc.putImageData(id, 0, 0);
       B.base = cc.getImageData(0,0,cw,ch); B.out = cc.createImageData(cw, ch);
       const bn = fbm(cw, ch, o.layers ? o.layers(cw, ch, S) : [[cw/5,.6],[cw/16,.3],[22*S,.1]]), amp = o.amp ? o.amp(cw, ch, S) : 240*S;
@@ -1012,7 +1067,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
   /* =========================================================
      STORY: scroll burns the paper in from both sides, revealing the wreck
      ========================================================= */
-  const storyIn = $('story-in');
+  const storyIn = $('story-in'), storyTitle = storyIn.querySelector('.story-title');
   const story = Burn($('storyPaper'), $('storyFx'), (x, y, cw, ch, S) => Math.min(x, cw - x) * 1.05 + (ch - y) * .12);
   function renderStory(){
     const r = storyIn.getBoundingClientRect(); if (r.bottom <= 0 || r.top > innerHeight || !story.ready) return;
@@ -1021,6 +1076,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
     else if (bt !== story.last || (bt > 0 && bt < story.maxThr + 70*story.S && performance.now() - (story.lt || 0) > 140)){ story.frame(bt); story.last = bt; story.lt = performance.now(); }
     story.fc.clearRect(0, 0, story.W, story.H); drawParts(story.fc, story.parts);
     if (r.top < innerHeight*.5 && r.bottom > innerHeight*.5) body.dataset.zone = pr > .35 ? 'night' : 'paper';
+    storyTitle.classList.toggle('lit', b > .45);
   }
 
   /* =========================================================
@@ -1031,7 +1087,7 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
   const seams = [...document.querySelectorAll('.seam')].map(el => {
     const out = el.dataset.dir === 'out';
     const B = Burn(el.querySelector('.sp'), el.querySelector('.sf'), (x, y, cw, ch) => out ? (ch - y) : y,
-      {res: 1600, band: .5, emb: 14, amp: (cw, ch) => ch*.7, layers: (cw, ch, S) => [[cw/6,.55],[cw/22,.32],[26*S,.13]]});
+      {res: 1600, band: .5, emb: 14, tex: (y, ch) => smooth(0, .45, out ? y/ch : 1 - y/ch), amp: (cw, ch) => ch*.7, layers: (cw, ch, S) => [[cw/6,.55],[cw/22,.32],[26*S,.13]]});
     return {el, B, out};
   });
   function renderSeams(t){
@@ -1116,6 +1172,43 @@ footer{background:var(--night);color:var(--nfg);padding:clamp(120px,20vh,220px) 
     const lines = [`Name: ${g('name')}`, `Organization: ${g('org')}`, `Email: ${g('email')}`, `Planning: ${g('type')}`, `Audience: ${g('aud')}`, g('date') && `Date: ${g('date')}`, g('size') && `Audience size: ${g('size')}`, '', g('msg')].filter((v, i) => v || i === 7);
     location.href = `mailto:judsonpnelson@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     $('formmsg').style.display = 'inline'; });
+
+  /* ---------- Calendly: popup when a link is set, otherwise the contact form ---------- */
+  const cal = (SITE.calendly || '').trim();
+  if (cal){
+    document.querySelectorAll('.js-callrow').forEach(el => el.hidden = false);
+    let calLoad = null;
+    const loadCal = () => calLoad || (calLoad = new Promise((ok, no) => {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+      const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }));
+    const calUrl = cal + (cal.includes('?') ? '&' : '?') + 'hide_gdpr_banner=1&primary_color=d8471a';
+    document.querySelectorAll('.js-call').forEach(a => { a.href = cal; a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+      loadCal().then(() => window.Calendly.initPopupWidget({url: calUrl})).catch(() => window.open(cal, '_blank', 'noopener')); }); });
+  } else {
+    $('callHead').textContent = 'Start with a message.';
+    $('callSub').textContent = "Tell me about your event, and I'll get back to you to set up a call.";
+    $('callBtn').textContent = 'Tell me about your event'; $('callAlt').hidden = true;
+  }
+
+  /* ---------- book: pre-order when a payment link is set, waitlist always ---------- */
+  const po = SITE.preorder || {};
+  if ((po.url || '').trim()){
+    $('poBtn').href = po.url.trim(); $('poBtn').textContent = 'Pre-order the book' + (po.price ? ' · ' + po.price : '');
+    $('poCtas').hidden = false;
+    const meta = [['poFormat', po.format, ''], ['poDate', po.date, 'Ships ']];
+    let any = false; meta.forEach(([id, v, pre]) => { if (v){ $(id).innerHTML = pre + '<b></b>'; $(id).querySelector('b').textContent = v; any = true; } else $(id).remove(); });
+    $('preorder').hidden = !any;
+    $('waitBtn').classList.add('ghost'); $('waitBtn').textContent = 'Not yet? Join the waitlist';
+  }
+  $('waitForm').addEventListener('submit', e => { e.preventDefault(); const em = $('waitEmail').value.trim(), msg = $('waitmsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ msg.textContent = 'Please enter a valid email.'; $('waitEmail').focus(); return; }
+    const end = (SITE.waitlist || '').trim();
+    if (end){ const fd = new FormData(); fd.append('email', em); fd.append('list', 'book');
+      fetch(end, {method: 'POST', body: fd, mode: 'no-cors'}).then(() => { msg.textContent = 'You are on the list. Thank you.'; e.target.reset(); })
+        .catch(() => { msg.textContent = 'That did not go through. Please write to judsonpnelson@gmail.com.'; }); }
+    else { location.href = `mailto:judsonpnelson@gmail.com?subject=${encodeURIComponent('Book waitlist')}&body=${encodeURIComponent('Please add me to the waitlist for the book.\n\n' + em)}`;
+      msg.textContent = 'Your email app opens with the note. Hit send there.'; } });
 })();
 </script>
 </body>
