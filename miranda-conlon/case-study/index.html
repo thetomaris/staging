@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interior Design CEO Story</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300..700&display=swap">
+<style>
+/* VOICE occasion, hushed: a boutique project book, not a sales page
+   IDEA an interior designer's presentation board: the story is walked like a house, room by room
+   PICTURE fine-line floor plans, a modest home growing into a large one ($1M to $5M homes)
+   COLOUR porcelain ground, warm ink, one bordeaux accent, taupe linework; no green (client rule)
+   TYPE Cormorant Garamond display + Manrope text (Direction B of her website draft)
+   LAYOUT laptop: title left, plan right across the first screen; phone: title, plan, facts */
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF8,#191416);--paper:light-dark(#F3EEE9,#231C1F);--ink:light-dark(#1C1719,#F2EDE9);--soft:light-dark(#554C4F,#C8BEBA);--line:light-dark(#E2DAD3,#3B3134);--accent:light-dark(#7B2335,#E3A3AD);--tint:light-dark(#F1E5E4,#3A2329);--taupe:light-dark(#B9A48F,#8C7A69)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Manrope","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif;font-weight:500;letter-spacing:-.012em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+h2{font-size:clamp(2rem,3.4vw,3rem)}
+h3{font-size:1.6rem;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--line)}
+.mark{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:500}
+.mark small{font-family:"Manrope",sans-serif;font-size:.8rem;color:var(--soft);margin-left:10px;letter-spacing:.02em}
+.draft{font-size:.82rem;color:var(--accent)}
+.hero{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.kicker{font-size:.9rem;color:var(--soft);margin-bottom:22px}
+.lede{font-size:1.15rem;color:var(--soft);max-width:34em;margin-top:26px}
+.plan{position:relative}
+.plan svg{display:block;width:100%;height:auto;overflow:visible}
+.plan svg .wall{fill:none;stroke:var(--ink);stroke-width:2.2}
+.plan svg .in{fill:none;stroke:var(--ink);stroke-width:1;opacity:.7}
+.plan svg .door{fill:none;stroke:var(--taupe);stroke-width:1}
+.plan svg .room{fill:var(--bg)}
+.plan svg .hl{fill:var(--tint)}
+.plan svg .arrow{fill:none;stroke:var(--accent);stroke-width:1.2}
+.plan svg .arrowhead{fill:var(--accent)}
+.caps{display:grid;grid-template-columns:30% 1fr;gap:20px;margin-top:14px;font-size:.88rem;color:var(--soft)}
+.caps b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.7rem;color:var(--ink);line-height:1.1}
+.caps div:last-child{padding-left:16%}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:820px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts div{padding:22px 20px 22px 0}
+.facts dt{font-size:.82rem;color:var(--soft);margin-bottom:6px}
+.facts dd{margin:0;font-size:1rem}
+.paper{background:var(--paper)}
+.two{display:grid;gap:clamp(28px,5vw,80px)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.3;margin-top:22px}
+.label{font-size:.85rem;color:var(--soft);margin-bottom:12px}
+.gap{display:inline-block;border:1px dashed var(--accent);color:var(--accent);background:var(--tint);padding:2px 10px;font-size:.84rem;line-height:1.5;font-family:"Manrope",sans-serif;font-style:normal}
+.block-gap{display:block;margin-top:14px;padding:12px 14px}
+.sechead{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+@media(min-width:820px){.sechead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.sechead p{color:var(--soft);max-width:34em}
+.stages{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.stage{display:grid;gap:14px 40px;padding-block:34px;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.stage{grid-template-columns:9rem minmax(0,4fr) minmax(0,6fr)}}
+.num{font-size:.85rem;color:var(--accent)}
+.stage ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.stage li{padding-left:22px;position:relative}
+.stage li::before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1px;background:var(--taupe)}
+.stage.now h3{font-style:italic}
+.ft{width:100%;border-collapse:collapse}
+.ft th{font-weight:500;font-size:.85rem;color:var(--soft);text-align:left;padding:0 18px 12px 0}
+.ft td{padding:18px 18px 18px 0;border-top:1px solid var(--line);vertical-align:top}
+.ft td:first-child{font-family:"Cormorant Garamond",serif;font-size:1.3rem;white-space:nowrap}
+.ft td:nth-child(2){color:var(--soft)}
+.ft td:last-child{padding-right:0}
+.arrowcell{color:var(--accent)}
+.scroll{overflow-x:auto}
+.outcome{text-align:left;border-top:1px solid var(--ink)}
+.outcome .line{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.015em;margin-top:28px;max-width:14em}
+.outcome .line span{color:var(--accent)}
+.close{display:grid;gap:28px}
+@media(min-width:820px){.close{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:end}}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:16px 28px;font-weight:600;font-size:.95rem}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:#fff}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--soft);padding-block:26px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ft thead{display:none}.ft tr{display:grid;padding-block:14px;border-top:1px solid var(--line)}.ft td{border:0;padding:2px 0}.ft td:first-child{white-space:normal}.arrowcell{display:none}.ft td:nth-child(2)::before{content:"From  "}.ft td:last-child::before{content:"To  ";color:var(--accent)}.caps{grid-template-columns:1fr 1fr}.caps div:last-child{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.plan .grow{transform-origin:450px 480px;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{opacity:.25;transform:scale(.94)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<!-- REUSABLE CASE STUDY TEMPLATE
+     Sections in order: hero (headline + plan), facts, the moment, the operating system (stages),
+     from/to, outcome, what's next, close. Swap the text per client; keep the structure.
+     Everything in a .gap element is still missing and comes from Miranda. -->
+
+<div class="band" style="padding-block:0">
+  <div class="wrap top">
+    <span class="mark">Miranda Conlon<small>Business leadership coaching</small></span>
+    <span class="draft">Draft for Miranda · gaps marked in red</span>
+  </div>
+</div>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Client story · Residential interior design · Boston</p>
+      <h1>From $1M homes to $5M homes.</h1>
+      <p class="lede">A highly successful CEO and owner of a residential interior design firm had just taken on her biggest project yet. She knew her team, as it stood, could not carry her to the next one.</p>
+    </div>
+    <figure class="plan" style="margin:0" aria-label="Line drawing: a small floor plan growing into a much larger one">
+      <svg viewBox="0 0 1000 520" role="img" aria-hidden="true">
+        <g>
+          <rect class="room" x="30" y="250" width="250" height="220"/>
+          <rect class="wall" x="30" y="250" width="250" height="220"/>
+          <path class="in" d="M150 250V380M30 380H120M180 380H280M150 410V470"/>
+          <path class="door" d="M120 380a30 30 0 0 1 30 -30M150 410a30 30 0 0 0 30 -30"/>
+        </g>
+        <path class="arrow" d="M305 360C350 360 370 300 420 300"/>
+        <path class="arrowhead" d="M420 294l12 6l-12 6z"/>
+        <g class="grow">
+          <rect class="room" x="450" y="30" width="520" height="440"/>
+          <rect class="hl" x="740" y="30" width="230" height="150"/>
+          <rect class="wall" x="450" y="30" width="520" height="440"/>
+          <path class="in" d="M740 30V180M740 180H970M600 30V200M450 200H690M450 330H560M620 330H970M820 180V330M690 200V330M560 330V470M760 330V470"/>
+          <path class="door" d="M690 200a50 50 0 0 1 50 -20M560 330a60 60 0 0 1 60 0M760 400a40 40 0 0 1 40 -40M820 250a40 40 0 0 0 -40 40"/>
+          <circle cx="855" cy="105" r="6" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption class="caps"><div><b>$1M</b>homes, the business she had</div><div><b>$5M</b>homes, the business she knew she could run</div></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0" aria-label="At a glance">
+  <dl class="wrap facts">
+    <div><dt>Client</dt><dd>CEO and owner, residential interior design firm</dd></div>
+    <div><dt>Came through</dt><dd>A referral</dd></div>
+    <div><dt>The objection she would have had</dt><dd>Time and money</dd></div>
+    <div><dt>Rhythm</dt><dd>One hour weekly, same time, moved whenever client demands required it</dd></div>
+    <div><dt>Length</dt><dd>Six months, still ongoing</dd></div>
+    <div><dt>Firm size</dt><dd><span class="gap">Team size and revenue</span></dd></div>
+  </dl>
+</section>
+
+<section class="band paper">
+  <div class="wrap two">
+    <div>
+      <p class="label">The moment</p>
+      <h2>She had outgrown the way her firm was built.</h2>
+      <p class="big">The biggest client project of her career was on the table. Doing it well would earn her the next one. Doing it the old way would not.</p>
+      <span class="gap block-gap">Compelling event: the specific moment she realized the current setup would not get her there</span>
+    </div>
+    <div>
+      <p class="label">The cost of doing nothing</p>
+      <h2>Every week without a structure had a price.</h2>
+      <span class="gap block-gap">Cost of inaction in real numbers, for example the actual cost of expedited shipping, missed margin, her own hours</span>
+      <p class="big" style="font-size:1.3rem">The weekly rhythm mattered as much as the content: a fixed hour made the coaching a priority, and the freedom to move it made it fit a CEO's calendar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Not a list of tasks. A bespoke operating system for her firm.</h2>
+      <p>The work was iterative. Each thing we built uncovered the next way to elevate her, her team and her business.</p>
+    </div>
+    <ol class="stages">
+      <li class="stage">
+        <span class="num">Stage 1</span>
+        <h3>See the whole house</h3>
+        <ul>
+          <li>A strategic analysis of the company: staffing, her ideal clients and the ability to serve them, performance gaps, compensation for herself and the team.</li>
+          <li><span class="gap">Where she started: number of employees, revenue</span></li>
+        </ul>
+      </li>
+      <li class="stage">
+        <span class="num">Stage 2</span>
+        <h3>Draw the plan</h3>
+        <ul>
+          <li>For the first time in the company's history, formal job descriptions for every role.</li>
+          <li>Clear gaps identified, both in the work areas and in the existing team.</li>
+        </ul>
+      </li>
+      <li class="stage">
+        <span class="num">Stage 3</span>
+        <h3>Raise the standard</h3>
+        <ul>
+          <li>Change management and a culture of performance management and recognition.</li>
+          <li>Formal annual performance reviews, structured 1:1s, team meetings and a recognition program.</li>
+        </ul>
+      </li>
+      <li class="stage">
+        <span class="num">Stage 4</span>
+        <h3>Right people, right seats</h3>
+        <ul>
+          <li>Moved an ineffective finance leader out and brought in a contractor partner in an expanded capacity.</li>
+          <li>Replaced a family member in a key role with an experienced professional.</li>
+          <li>Created a new associate role, researched market comps and hired quickly.</li>
+          <li><span class="gap">Associate hire: what she handed off, what she now has time for, how many candidates, how many weeks</span></li>
+          <li>Added part-time and hourly support for urgent but not important tasks, instead of doing them herself.</li>
+        </ul>
+      </li>
+      <li class="stage">
+        <span class="num">Stage 5</span>
+        <h3>Pay the CEO</h3>
+        <ul>
+          <li>Defined her role as CEO and what the business needs from it.</li>
+          <li>Process improvements reduced cost overruns and improved profit margin, which meant a higher salary and more flexibility in financing the business.</li>
+          <li>Her first raise in three years. <span class="gap">Raise in %</span></li>
+        </ul>
+      </li>
+      <li class="stage now">
+        <span class="num">Now</span>
+        <h3>From good to great</h3>
+        <ul>
+          <li>With the start-up costs behind her and the business set up to scale, the next round is underway: marketing and social media.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <div class="sechead"><h2>From, to.</h2><p>What changed inside the firm, in plain terms.</p></div>
+    <div class="scroll">
+      <table class="ft">
+        <thead><tr><th>Area</th><th>From</th><th aria-hidden="true"></th><th>To</th></tr></thead>
+        <tbody>
+          <tr><td>Roles</td><td>Small, loosely defined roles, no formal job descriptions</td><td class="arrowcell">→</td><td>Well-defined roles and responsibilities for every team member</td></tr>
+          <tr><td>Team</td><td>Gaps not yet identified, the wrong people in key seats</td><td class="arrowcell">→</td><td>A new team, new roles and a higher bar for every new hire</td></tr>
+          <tr><td>Performance</td><td>No formal reviews</td><td class="arrowcell">→</td><td>Annual reviews, structured 1:1s, team meetings and recognition</td></tr>
+          <tr><td>Her week</td><td>Day-to-day work on her own plate</td><td class="arrowcell">→</td><td>Time to think strategically, prospect and take on larger clients</td></tr>
+          <tr><td>Her pay</td><td>No raise in three years</td><td class="arrowcell">→</td><td>A raise, backed by a better margin</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap outcome">
+    <p class="label" style="margin-top:28px">What it unlocked</p>
+    <p class="line">Time, courage and <span>confidence.</span></p>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap close">
+    <div>
+      <h2>Building something bigger than your current team can carry?</h2>
+      <p class="lede">Every business is different and there is no silver bullet. If this story sounds like where you are, let's talk it through.</p>
+    </div>
+    <div>
+      <a class="btn" href="mailto:miranda@mirandaconlon.com">Book a clarity call</a>
+      <p style="margin-top:14px;font-size:.9rem;color:var(--soft)">miranda@mirandaconlon.com</p>
+    </div>
+  </div>
+</section>
+
+<div class="band" style="padding-block:0">
+  <div class="wrap foot"><span>MLC Coaching · Miranda Conlon</span><span class="gap">Client's OK to share, and which details stay anonymous</span></div>
+</div>
+</body>
+</html>
