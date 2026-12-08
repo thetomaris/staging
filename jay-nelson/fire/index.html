@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Nelson · Draft</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#0e0c0b;
+  --char-2:#1a1614;
+  --ember:#ff5a1f;
+  --ember-hot:#ffb347;
+  --ash:#8a817c;
+  --smoke:#cfc8c2;
+  --paper:#f4efe8;
+  --ink:#1b1714;
+  --ph:#ffe14d;
+  --head:"Anton", Impact, sans-serif;
+  --serif:"Source Serif 4", Georgia, serif;
+  --sans:"Inter", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--char);color:var(--smoke);font-family:var(--serif);font-size:clamp(18px,1.15vw + 12px,22px);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+
+/* Draft banner */
+.draft{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ph);color:#111;font:600 13px/1.3 var(--sans);padding:8px 16px;text-align:center}
+.draft b{font-weight:700}
+.ph{background:rgba(255,225,77,.16);outline:1px dashed var(--ph);color:var(--ph);font:500 .8em/1.4 var(--sans);padding:.1em .4em;border-radius:3px}
+.light .ph{background:#fff6bf;color:#6b5800;outline-color:#c9a800}
+.note{display:block;margin-top:1rem;font:500 13px/1.5 var(--sans);color:var(--ph);opacity:.85}
+.light .note{color:#6b5800}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);font-family:var(--sans);font-size:14px;letter-spacing:.06em;text-transform:uppercase;mix-blend-mode:normal;transition:background .4s,color .4s}
+nav.solid{background:rgba(14,12,11,.85);backdrop-filter:blur(8px)}
+nav.solid.on-light{background:rgba(244,239,232,.9);color:var(--ink)}
+nav .brand{font-family:var(--head);font-size:22px;letter-spacing:.04em;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;opacity:.8}
+nav ul a:hover{opacity:1}
+.btn{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border-radius:2px;background:var(--ember);color:#160a04;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:var(--ember-hot);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:inherit;outline:1px solid currentColor}
+nav .btn{padding:10px 16px;opacity:1}
+@media (max-width:760px){nav ul li:not(:last-child){display:none}}
+
+/* Ignite */
+#ignite{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:16px;transition:opacity 1.2s ease}
+#ignite.gone{opacity:0;pointer-events:none}
+.match{width:120px;height:120px;border-radius:50%;border:1px solid #3a2a22;position:relative;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.match::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(var(--ember) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 57px,#000 58px);mask:radial-gradient(circle,transparent 57px,#000 58px)}
+.spark{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ember-hot);box-shadow:0 0 calc(10px + var(--p,0)*80px) calc(2px + var(--p,0)*30px) rgba(255,90,31,.7);transform:scale(calc(1 + var(--p,0)*3))}
+#ignite p{font:600 14px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#bfb2aa}
+#ignite .skip{font:500 13px var(--sans);color:#8a817c;letter-spacing:.05em;text-transform:none;background:none;border:0;cursor:pointer;text-decoration:underline}
+
+/* Embers canvas */
+#embers{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--ember-op,1);transition:opacity .6s}
+
+/* Sections */
+main{position:relative;z-index:2}
+section{position:relative;padding:clamp(96px,14vh,180px) clamp(16px,6vw,96px)}
+.wrap{max-width:860px;margin:0 auto}
+.wide{max-width:1180px;margin:0 auto}
+.kicker{font:700 13px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ember);margin-bottom:28px;display:flex;gap:14px;align-items:center}
+.kicker::before{content:"";width:36px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+h1{font-size:clamp(56px,11vw,168px)}
+h2{font-size:clamp(44px,7vw,104px);margin-bottom:.4em}
+h3{font-size:clamp(26px,3vw,40px);margin-bottom:.4em}
+p+p{margin-top:1.1em}
+.lead{font-size:1.25em;line-height:1.5}
+.ember-text{color:var(--ember)}
+blockquote{font-style:italic;font-size:1.35em;line-height:1.4;color:#fff;border-left:2px solid var(--ember);padding-left:1em;margin:1.4em 0}
+.punch{font-family:var(--head);text-transform:uppercase;font-size:clamp(30px,4.2vw,60px);line-height:1;color:var(--ember-hot);margin-top:1.4em}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:14vh;background:radial-gradient(ellipse at 50% 120%,rgba(255,90,31,.35),transparent 60%),var(--char)}
+#hero h1 span{display:block}
+#hero h1 .dim{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+#hero .sub{margin-top:28px;max-width:640px;font-size:1.2em}
+#hero .ctas{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.scrollcue{position:absolute;bottom:56px;right:clamp(16px,6vw,96px);font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--ash)}
+
+/* Ordinary day */
+#ordinary{background:linear-gradient(#0e0c0b, #101418)}
+.meta{font:600 14px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7fa7c9;margin-bottom:24px}
+
+/* Fire timeline */
+#fire{background:linear-gradient(#101418 0%, #1a0d07 20%, #2a0f05 60%, #120806 100%)}
+.timeline{position:relative;margin-top:64px}
+.timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(transparent,var(--ember) 10%,var(--ember) 90%,transparent)}
+.moment{position:relative;padding:0 0 90px 48px}
+.moment::before{content:"";position:absolute;left:-6px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--ember);box-shadow:0 0 18px 4px rgba(255,90,31,.6)}
+.moment .t{font:700 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ember-hot);margin-bottom:14px}
+.moment h3{color:#fff}
+.moment.big h3{font-size:clamp(40px,6vw,84px);color:var(--ember-hot);text-shadow:0 0 40px rgba(255,90,31,.6)}
+
+/* Burn to ash transition */
+#ash{min-height:120vh;display:flex;align-items:center;background:linear-gradient(#120806 0%, #1d1b1a 45%, #2b2928 100%)}
+#ash h2 .line2{display:block;color:var(--ash)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:48px 0}
+.stat div{border-top:1px solid #4a4543;padding-top:16px;font-family:var(--sans);font-size:15px;color:#bdb5af}
+.stat strong{display:block;font:400 clamp(40px,5vw,64px)/1 var(--head);color:#fff;margin-bottom:8px;text-transform:uppercase}
+
+/* Bridge */
+#bridge{background:#2b2928}
+#bridge .wrap > p{font-size:1.15em}
+
+/* Light sections */
+.light{background:var(--paper);color:var(--ink)}
+.light h1,.light h2,.light h3{color:var(--ink)}
+.light .kicker{color:#c2410c}
+.light blockquote{color:var(--ink)}
+#rebuild{background:linear-gradient(#2b2928 0%, #8e8781 18%, var(--paper) 40%)}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;margin-top:56px;background:#d9d1c7}
+.creds div{background:var(--paper);padding:24px;font:500 15px/1.45 var(--sans)}
+.creds b{display:block;font:400 22px/1.1 var(--head);text-transform:uppercase;margin-bottom:6px;color:#c2410c}
+
+/* Keynote */
+#keynote .title-card{background:var(--char);color:var(--smoke);padding:clamp(32px,5vw,72px);margin-top:24px;position:relative;overflow:hidden}
+#keynote .title-card::after{content:"";position:absolute;right:-20%;bottom:-60%;width:80%;height:140%;background:radial-gradient(circle,rgba(255,90,31,.45),transparent 60%)}
+#keynote .title-card h2{color:#fff;position:relative;z-index:1}
+#keynote .title-card p{position:relative;z-index:1}
+.takeaways{list-style:none;margin-top:56px;display:grid;gap:0}
+.takeaways li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:28px 0;border-top:1px solid #d9d1c7}
+.takeaways li span{font:400 40px/1 var(--head);color:#c2410c}
+.takeaways b{font-family:var(--sans);font-weight:700}
+
+/* Planners */
+#planners{background:#ebe4da}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:48px}
+.grid3 h3{font-size:24px;color:#c2410c}
+.grid3 ul{list-style:none;font:15px/1.5 var(--sans)}
+.grid3 li{padding:8px 0;border-bottom:1px solid #d3c9bd}
+.cta-band{margin-top:72px;background:var(--char);color:var(--smoke);padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta-band h3{color:#fff;font-size:clamp(28px,3.6vw,48px)}
+
+/* Check */
+#check{background:var(--char)}
+.q{margin-top:40px}
+.q p{font-family:var(--sans);font-weight:600;font-size:18px;color:#fff;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:500 14px var(--sans);padding:10px 16px;background:transparent;color:var(--smoke);border:1px solid #4a4543;border-radius:2px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#160a04}
+.gauge{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:56px}
+.gauge div{padding:18px 12px;background:#1d1917;font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:#6d6560;transition:all .4s}
+.gauge div.on{color:#160a04;background:var(--ember)}
+#result{margin-top:28px;min-height:120px}
+#result h3{color:var(--ember-hot)}
+
+/* Footer */
+footer{background:#070605;color:#8a817c;padding:64px clamp(16px,6vw,96px) 96px;font:14px/1.6 var(--sans)}
+footer .wide{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+footer .big{font:400 clamp(36px,5vw,72px)/1 var(--head);text-transform:uppercase;color:#fff;max-width:720px}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  #embers{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 0 IGNITE -->
+<div id="ignite" role="dialog" aria-label="Intro">
+  <div class="match" id="match" aria-label="Press and hold to strike the match" tabindex="0"><div class="spark"></div></div>
+  <p>Press and hold to strike the match</p>
+  <button class="skip" id="skip">Skip intro</button>
+</div>
+
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <a class="brand" href="#hero">Jay Nelson</a>
+  <ul>
+    <li><a href="#fire">Story</a></li>
+    <li><a href="#keynote">Keynote</a></li>
+    <li><a href="#planners">Working with Jay</a></li>
+    <li><a class="btn" href="#contact">Book Jay</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wide">
+    <div class="kicker">Keynote speaker · Leadership coach · US Army, 23 years</div>
+    <h1><span>Fire you</span><span>can see.</span><span class="dim">Fire you</span><span class="dim">can't.</span></h1>
+    <p class="sub">In 1994 I walked out of a fireball. Years later, a slower fire ran me down to empty. Today I help leaders spot the second kind before it spreads.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Book Jay to speak</a>
+      <a class="btn ghost" href="#ordinary">Hear the story</a>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</section>
+
+<!-- 1 ORDINARY DAY -->
+<section id="ordinary">
+  <div class="wrap">
+    <div class="meta reveal">March 23, 1994 · Pope Air Force Base, North Carolina</div>
+    <h2 class="reveal">It was supposed to be an easy jump.</h2>
+    <p class="lead reveal">An afternoon proficiency jump. No equipment, no mission after. Normally a jump means hours of planning and a mission that can last a week. Not that day.</p>
+    <p class="reveal">We stepped off the cattle car. Two F-16s climbed into a Carolina blue sky. Somebody said the line paratroopers say:</p>
+    <blockquote class="reveal">"It could be a lot worse. It could be raining."</blockquote>
+    <p class="punch reveal">Disasters don't announce themselves.</p>
+  </div>
+</section>
+
+<!-- 2 THE FIRE -->
+<section id="fire">
+  <div class="wrap">
+    <div class="kicker reveal">Green Ramp</div>
+    <h2 class="reveal">The fire</h2>
+    <div class="timeline">
+      <div class="moment reveal"><div class="t">The briefing</div>
+        <p>Static line safety. The same drill every time, until it lives in your muscles. I stood at the back of the formation. I'm tall.</p></div>
+      <div class="moment reveal"><div class="t">Two pops</div>
+        <p>Behind me, the crew ejecting. I turned around. An F-16, broken in half, on fire, coming my way.</p></div>
+      <div class="moment big reveal"><div class="t">The fireball</div>
+        <h3>The world turned orange.</h3>
+        <p>It slid about 950 feet and hit a C-141 that had just been filled with fuel. I took two steps and dove. The heat pulled the air out of my lungs. Then nothing.</p></div>
+      <div class="moment reveal"><div class="t">Waking up on fire</div>
+        <p>Jet fuel sticks to you. I tore off my uniform blouse. The buttons popped off like little fireballs. My boot strap was still burning. I put it out with my hands, and my palms caught fire. I smothered it with the dirt everybody spits their tobacco in.</p>
+        <p><em>Can't win for losing.</em></p></div>
+      <div class="moment reveal"><div class="t">"Who's hurt?"</div>
+        <p>Before I thought about anything else, I was on my feet, looking for my people. Army officer. Boy Scout. Cadet. That's what I was trained for.</p>
+        <p class="punch">Who you are shows up before you think.</p></div>
+      <div class="moment reveal"><div class="t">The handover</div>
+        <p>A staff sergeant asked my name. "Second Lieutenant Nelson, Delta 2/504." He took me inside. A medic set up triage. I sat on a curb in complete shock. When you can't lead, you let others lead you.</p></div>
+      <div class="moment reveal"><div class="t">The first prayer</div>
+        <p>An Air Force lieutenant, a firefighter and EMT, checked me over. "You're going to be just fine," she said. I knew she was saying it to calm me down. My first prayer that day:</p>
+        <blockquote>"Lord, she doesn't know who she's dealing with. I'm going to be just fine."</blockquote>
+        <p class="punch">The story you tell yourself decides the outcome.</p></div>
+    </div>
+    <p class="reveal">Twenty-four paratroopers were killed that day. I was burned over half my body and spent 63 days in the Army's burn ward.</p>
+    <span class="note reveal">Entwurf: Alle Zitate aus dem Story Arc Sheet, Wortlaut gibt Jay frei. Der Moment mit dem schwer verletzten Soldaten ist bewusst weggelassen.</span>
+  </div>
+</section>
+
+<!-- 3 THE FIRE YOU CAN'T SEE -->
+<section id="ash">
+  <div class="wrap">
+    <div class="kicker reveal">The second fire</div>
+    <h2 class="reveal">Everyone saw that fire. <span class="line2">Nobody sees this one.</span></h2>
+    <p class="lead reveal">Burnout doesn't come with a fireball. It builds quietly: stress that keeps piling up and never gets managed. The World Health Organization describes three signs.</p>
+    <div class="stat reveal">
+      <div><strong>Exhaustion</strong>Running on empty, and still showing up.</div>
+      <div><strong>Cynicism</strong>Distance from the work and the people you used to care about.</div>
+      <div><strong>Less effect</strong>Pushing harder, getting less done.</div>
+    </div>
+    <p class="reveal"><span class="ph">[Gallup-Zahl von Jays Burnout-Folie, mit Quelle]</span></p>
+    <p class="reveal">It doesn't only hit cops and firefighters. It hits anyone carrying more stress than they can put down. That includes the leader who looks fine in every meeting.</p>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section id="bridge">
+  <div class="wrap">
+    <p class="reveal">I spent 63 days in the burn ward. Then I went back.</p>
+    <p class="reveal">I commanded the Warrior Transition Battalion at Fort Bragg and walked more than 300 wounded, ill and injured Soldiers and their families through recovery.</p>
+    <p class="reveal">What I didn't plan for was the second fire. The same dependability that made people trust me slowly ran me down to empty. I burned out.</p>
+    <p class="punch reveal">The way back started with the hardest step I have ever taken: I asked for help.</p>
+    <span class="note reveal">Entwurf: Text aus Jays Navy-Bio, in die Ich-Form gebracht. Jay gibt frei.</span>
+  </div>
+</section>
+
+<!-- 4 REBUILD -->
+<section id="rebuild" class="light">
+  <div class="wrap">
+    <div class="kicker reveal">Rebuild</div>
+    <h2 class="reveal">I'm Jay Nelson.</h2>
+    <p class="lead reveal">I served 23 years in the US Army. Today I coach leaders full time through Phoenix Six Leadership Coaching. I help them cut through the noise, find what's real, and build from there.</p>
+    <p class="reveal">I believe a leader is a dealer in hope. I speak plainly, I tell the truth about my hardest years, and I bring humor into the room, because it lets people breathe while we talk about hard things.</p>
+  </div>
+  <div class="wide">
+    <div class="creds reveal">
+      <div><b>Command</b>A 163-Soldier support company in Germany and the Warrior Transition Battalion at Fort Bragg</div>
+      <div><b>Operations</b>Director of Operations, XVIII Airborne Corps. Led planning for the Ebola response in West Africa</div>
+      <div><b>Teaching</b>Taught and directed the Army's Basic Officer Leader Course</div>
+      <div><b>Recognition</b>Legion of Merit, two Bronze Stars. Graduate of the School of Advanced Military Studies</div>
+      <div><b>Today</b>Senior facilitator and keynote speaker with C Parker Consulting. Army Sustainment Command keeps bringing him back</div>
+      <div><b>Emergency management</b>Led operational and strategic planning for the Virginia Department of Emergency Management</div>
+    </div>
+    <span class="note">Entwurf: Credentials aus Jays Navy-Bio. Jay entscheidet, was öffentlich sichtbar sein soll.</span>
+  </div>
+</section>
+
+<!-- 5 KEYNOTE -->
+<section id="keynote" class="light">
+  <div class="wide">
+    <div class="kicker reveal">The keynote</div>
+    <div class="title-card reveal">
+      <h2>Running on Empty</h2>
+      <p class="lead">A true story about surviving a fireball, and what it teaches about leading when the pressure never lets up.</p>
+      <p style="margin-top:1em"><span class="ph">[Titel bestätigen]</span></p>
+    </div>
+    <p class="reveal" style="margin-top:32px">In 2026 my burnout module for the Army's Journey to Leadership program drew so much demand that Army Sustainment Command brought me back to teach it to the whole command.</p>
+    <ol class="takeaways">
+      <li class="reveal"><span>01</span><div><b>Your training shows up when there is no time to think.</b> So build it on ordinary days.</div></li>
+      <li class="reveal"><span>02</span><div><b>Every system has blind spots.</b> One small miscommunication can set everything on fire, in an airfield tower or in an org chart.</div></li>
+      <li class="reveal"><span>03</span><div><b>Who you are shows up before you think.</b> Leading while wounded, and knowing when to let others lead you.</div></li>
+      <li class="reveal"><span>04</span><div><b>Burnout is a fire you can't see.</b> How to spot it in yourself and your team before it spreads.</div></li>
+      <li class="reveal"><span>05</span><div><b>Asking for help is a leadership skill.</b> Your people will only do it if they see you do it first.</div></li>
+    </ol>
+    <span class="note">Entwurf: Takeaways abgeleitet aus den Keynote-Angles im Story Arc Sheet und den Navy-Texten. Jay bestätigt die Auswahl.</span>
+  </div>
+</section>
+
+<!-- 6 PLANNERS -->
+<section id="planners" class="light">
+  <div class="wide">
+    <div class="kicker reveal">For event planners</div>
+    <h2 class="reveal">Bringing Jay to your event</h2>
+    <p class="lead reveal" style="max-width:760px">You need a speaker your people will remember, and a talk that leaves them with something they can use on Monday. Here is what you need to decide.</p>
+    <div class="grid3 reveal">
+      <div><h3>Formats</h3><ul>
+        <li>Keynotes, 30 to 60 minutes</li>
+        <li>Workshops and breakout sessions</li>
+        <li>Half-day and full-day leadership intensives</li>
+        <li>Burnout retreats for leadership teams <span class="ph">[bestätigen]</span></li>
+        <li>Podcast and panel guest</li>
+        <li>Virtual and in person</li></ul></div>
+      <div><h3>Who it's for</h3><ul>
+        <li>New leaders in their first management role</li>
+        <li>Senior leaders aligning strategy across teams</li>
+        <li>Teams facing dysfunction, burnout, or stalled momentum</li>
+        <li>Organizations investing in leadership culture</li>
+        <li>Military and government audiences, E-1 to O-10</li></ul></div>
+      <div><h3>How it works</h3><ul>
+        <li><b>1.</b> We talk about your event and your people</li>
+        <li><b>2.</b> I tell you honestly if I'm a fit</li>
+        <li><b>3.</b> You get a clear proposal: scope, price, dates</li>
+        <li><b>4.</b> We prepare together</li>
+        <li><b>5.</b> I deliver, and we follow up</li></ul></div>
+    </div>
+    <p class="reveal" style="margin-top:48px"><span class="ph">[Testimonials, z. B. Army Sustainment Command, Rock Island. Nur mit Freigabe]</span> &nbsp; <span class="ph">[One Sheet als PDF]</span> &nbsp; <span class="ph">[Video / Sizzle-Reel]</span></p>
+  </div>
+</section>
+
+<!-- 7 SELF-CHECK -->
+<section id="check">
+  <div class="wrap">
+    <div class="kicker reveal">Self-check</div>
+    <h2 class="reveal">Where is your fire right now?</h2>
+    <p class="reveal">Five quick questions. No email needed to see your result. This is a conversation starter, not a diagnosis.</p>
+    <div id="quiz"></div>
+    <div class="gauge" aria-hidden="true"><div data-l="0">Spark</div><div data-l="1">Blaze</div><div data-l="2">Embers</div><div data-l="3">Ash</div></div>
+    <div id="result" aria-live="polite"></div>
+    <span class="note">Entwurf: Fragen von Claude auf Basis der WHO-Kriterien formuliert. Jay ersetzt oder bestätigt sie.</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="light">
+  <div class="wrap">
+    <div class="kicker">Book Jay</div>
+    <h2>Tell me about your event.</h2>
+    <p class="lead">If I'm the right fit, I'll say so. If I'm not, I'll tell you that too. I read every message myself.</p>
+    <p style="margin-top:32px"><a class="btn" href="#contact">Book a call</a> &nbsp; <span class="ph">[Buchungstool + E-Mail]</span></p>
+    <span class="note">Formularfelder laut Brief: Name, Organization, Email, What are you planning?, Date, Audience size, Message, How did you find me?</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wide">
+    <div class="big">A leader is a dealer in hope.</div>
+    <div>Jay Nelson · Phoenix Six Leadership Coaching<br><a href="#contact">Book Jay</a> · <span class="ph">[LinkedIn]</span><br><br><span class="ph">[Analytics: Tool festlegen. Events: Skip-Intro, Scrolltiefe je Kapitel, Self-Check, Book-Klicks]</span></div>
+  </div>
+</footer>
+
+<div class="draft"><b>DRAFT for review</b> · Not live · Yellow = placeholder or note for Jay</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ignite = document.getElementById('ignite');
+  const match = document.getElementById('match');
+  let p = 0, holding = false, raf;
+
+  function done(){ ignite.classList.add('gone'); document.body.style.overflow=''; burst(); }
+  function tick(){
+    p = Math.max(0, Math.min(1, p + (holding ? 0.012 : -0.03)));
+    match.style.setProperty('--p', p);
+    if (p >= 1) return done();
+    if (holding || p > 0) raf = requestAnimationFrame(tick);
+  }
+  function start(e){ e.preventDefault(); holding = true; cancelAnimationFrame(raf); tick(); }
+  function stop(){ holding = false; }
+  if (reduce){ ignite.classList.add('gone'); }
+  else {
+    document.body.style.overflow='hidden';
+    match.addEventListener('pointerdown', start);
+    addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
+    match.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter') start(e); });
+    match.addEventListener('keyup', stop);
+    document.getElementById('skip').addEventListener('click', done);
+  }
+
+  // Embers
+  const c = document.getElementById('embers'), ctx = c.getContext('2d');
+  let W, H, parts = [], intensity = .4;
+  function size(){ W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  function spawn(n){ for(let i=0;i<n;i++) parts.push({x:Math.random()*W, y:H+Math.random()*40, vx:(Math.random()-.5)*.6, vy:-(0.6+Math.random()*1.8)*devicePixelRatio, r:(0.6+Math.random()*2.2)*devicePixelRatio, life:1}); }
+  function burst(){ spawn(160); }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    if (Math.random() < intensity) spawn(1 + Math.floor(intensity*3));
+    for (const q of parts){
+      q.x += q.vx + Math.sin(q.y/60)*.3; q.y += q.vy; q.life -= .0035;
+      const a = Math.max(0, q.life);
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283);
+      ctx.fillStyle = `rgba(255,${120+Math.floor(80*a)},40,${a})`;
+      ctx.shadowBlur = 12*devicePixelRatio; ctx.shadowColor = 'rgba(255,90,31,.8)';
+      ctx.fill();
+    }
+    parts = parts.filter(q => q.life > 0 && q.y > -20);
+    requestAnimationFrame(loop);
+  }
+  if (!reduce) loop();
+
+  // Ember intensity and nav state follow the story
+  const levels = {hero:.35, ordinary:.08, fire:1, ash:.05, bridge:.03, rebuild:0, keynote:0, planners:0, check:.15, contact:0};
+  const nav = document.getElementById('nav');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const id = e.target.id;
+    intensity = levels[id] ?? 0;
+    document.getElementById('embers').style.setProperty('--ember-op', intensity ? 1 : 0);
+    nav.classList.toggle('on-light', e.target.classList.contains('light'));
+  }), {threshold:.35});
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+  // Reveal
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target);} }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+
+  // Self-check (draft questions)
+  const Q = [
+    "How often do you finish the day with nothing left in the tank?",
+    "How often do you catch yourself not caring about work or people you used to care about?",
+    "How often do you push harder and get less done?",
+    "How often does rest fail to recharge you?",
+    "How often do you carry it alone instead of asking for help?"
+  ];
+  const A = ["Rarely","Sometimes","Often","Almost always"];
+  const quiz = document.getElementById('quiz'), ans = Array(Q.length).fill(null);
+  Q.forEach((q,i) => {
+    const d = document.createElement('div'); d.className='q';
+    d.innerHTML = `<p>${i+1}. ${q}</p><div class="opts">${A.map((a,j)=>`<button type="button" aria-pressed="false" data-i="${i}" data-v="${j}">${a}</button>`).join('')}</div>`;
+    quiz.appendChild(d);
+  });
+  const R = [
+    ["Spark","You've got energy and direction. Protect it, and help your people protect theirs."],
+    ["Blaze","You're running hot. Great output, but how long can you hold it?"],
+    ["Embers","Still glowing, but it takes more to get going every week. This is the moment to act."],
+    ["Ash","Exhausted, cynical, or getting less done no matter what you try. That is not a character flaw. It's a signal. Please talk to someone you trust, or a professional."]
+  ];
+  quiz.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i; ans[i] = +b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+    if (ans.every(v => v !== null)){
+      const s = ans.reduce((a,b)=>a+b,0); const l = s<=3?0:s<=7?1:s<=11?2:3;
+      document.querySelectorAll('.gauge div').forEach(g => g.classList.toggle('on', +g.dataset.l===l));
+      document.getElementById('result').innerHTML = `<h3>${R[l][0]}</h3><p>${R[l][1]}</p><p style="margin-top:24px"><a class="btn" href="#contact">Talk to Jay about your team</a> &nbsp; <a class="btn ghost" href="#keynote">Bring this to your leaders</a></p>`;
+    }
+  });
+})();
+</script>
+</body>
+</html>
