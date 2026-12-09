@@ -519,3 +519,13 @@ button.btn{cursor:pointer;font:inherit;font-family:var(--head);font-weight:500;f
 .beats .space{display:block;height:12px;width:100%;border:1px solid var(--orange);border-top:0;transform-origin:center;transition:transform 1.8s var(--ease)}
 .motion .beats .space{transform:scaleX(.06)}
 .motion .beats .b.mid.on .space{transform:none}
+
+/* v3 copy variants (decision pending): Kinetic Insights line A/B/C, sub line, chair line */
+.note .kl{display:none}
+.note .kl-a{display:inline}
+.opt-kl-b .note .kl-a{display:none}.opt-kl-b .note .kl-b{display:inline}
+.opt-kl-c .note .kl-a,.opt-kl-c .note .kl-b{display:none}.opt-kl-c .note .kl-c{display:inline}
+.note .kl-sub{display:block;margin-top:.6em}
+.opt-nosub .note .kl-sub{display:none}
+.chair-b{display:none}
+.opt-chair .chair-a{display:none}.opt-chair .chair-b{display:inline}

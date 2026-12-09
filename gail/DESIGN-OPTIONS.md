@@ -29,6 +29,21 @@ All options are **off by default**. Each one is a flag in `flags.js` and a CSS c
 |---|---|---|---|
 | Fortune 50 boardroom story | `boardroomStory` | `opt-boardroom` | Home, after "In the room". **Keep false until Gail approves it.** Preview with `?opt=boardroomStory`. |
 
+## Copy variants (decision pending, briefing v3, 09.12.)
+
+Switch with `?opt=` or the `?review` panel, like the options above.
+
+| Flag | Off (default) | On |
+|---|---|---|
+| `klineB` | A: "Kinetic Insights: the science behind better decisions." | B: "Kinetic Insights: from impulse to action, with a choice in between." |
+| `klineC` | A | C: "Kinetic Insights: insights from the science of the whole self, so you choose your response before you act." (wins over B) |
+| `noSubline` | Sub line shown: "Notice what is happening now, before you take action." | Sub line hidden |
+| `chairAlt` | "I have sat in your chair." | "I've led teams and made the kinds of decisions you face today." |
+
+Once Gail decides, write the chosen text into the HTML and remove the flag.
+
+Calendly: Gail's new link https://calendly.com/gail_kinetic_insights/30min goes in only after the test booking has gone through. Until then the thank-you page keeps https://calendly.com/kineticinsights/intro.
+
 ## Always on (part of the design)
 
 1. **Hero:** the headline fades in on load. The drifting words are now option 17.
