@@ -655,3 +655,150 @@ section.numbers-band { padding: clamp(40px, 5vw, 64px) 0; }
 .hero-split .hero-body .btn-row { margin-top: clamp(28px, 3vw, 40px); }
 .hero-split .trust { margin-top: 14px; font-size: 14px; }
 @media (max-width: 860px) { .hero-split h1 { font-size: clamp(2.4rem, 9vw, 3.6rem); } }
+
+/* ---------- V6 · 11.12.2026: Die fünf Baumfragen (Fassung 3) ---------- */
+
+/* Einstieg: das Baumbild ist der erste Bildschirm, die Überschrift steht im Bild */
+.bf-intro { padding-top: clamp(20px, 3vw, 40px); padding-bottom: clamp(56px, 7vw, 96px); }
+.bf-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.bf-hero-img { margin: 0; justify-self: center; }
+.bf-hero-img img { border-radius: 6px; width: auto; max-width: 100%; max-height: calc(100vh - 120px); max-height: calc(100svh - 120px); aspect-ratio: 1122 / 1234; object-fit: contain; }
+.bf-image-text { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; font-size: clamp(1.25rem, 1.9vw, 1.6rem); margin: 0 0 18px; max-width: 30em; }
+.bf-image-note { font-size: 16px; margin: 0; max-width: 34em; }
+.bf-intro .btn-row { margin-top: clamp(28px, 3vw, 40px); }
+.bf-intro .trust { font-size: 14px; }
+button.btn { border: 0; font-family: inherit; cursor: pointer; }
+button.btn:disabled { opacity: .45; cursor: not-allowed; }
+button.btn:disabled:hover { background: var(--leaf); }
+@media (max-width: 860px) {
+  .bf-intro { padding-top: 12px; }
+  .bf-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+  .bf-hero-img { margin: 0 calc(var(--gutter) * -1 + 8px); }
+  .bf-hero-img img { max-height: none; width: 100%; }
+}
+
+/* Warum */
+.bf-why-head h2 { max-width: 13ch; }
+.bf-why-head .lede { margin-bottom: 18px; }
+.bf-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(48px, 6vw, 80px); }
+.bf-benefits article { background: var(--paper); border-radius: 6px; padding: clamp(24px, 3vw, 36px); }
+.bf-benefits .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--leaf); color: #fff; font-weight: 600; font-size: 16px; margin-bottom: 20px; }
+.bf-benefits h3 { margin-bottom: 12px; }
+.bf-benefits p { margin: 0; color: var(--muted); font-size: 17px; }
+.bf-honest { margin: clamp(40px, 5vw, 64px) 0 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.25; }
+.bf-honest em { color: var(--forest-2); }
+@media (max-width: 860px) { .bf-benefits { grid-template-columns: 1fr; } }
+
+/* Der Check: eine Frage pro Karte */
+.bf-check { padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(56px, 7vw, 100px); }
+.bf-progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bf-progress-bar { display: block; height: 100%; background: var(--leaf); transform-origin: left; transform: scaleX(.1); transition: transform .5s var(--ease); }
+.bf-step-label { margin: 14px 0 clamp(24px, 3vw, 40px); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.bf-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 4vw, 56px); outline: none; }
+.bf-qgrid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.bf-kicker { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bf-level { color: #4f9a2c; }
+.bf-qtext { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 clamp(24px, 3vw, 36px); outline: none; max-width: 24ch; }
+.bf-qgrid .bf-qtext { max-width: none; }
+.bf-qno { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--leaf); color: #fff; font-size: .62em; letter-spacing: 0; margin-right: .5em; vertical-align: .22em; }
+.bf-options { display: grid; gap: 12px; max-width: 640px; }
+.bf-opt { text-align: left; font: inherit; font-size: clamp(1.05rem, 1.4vw, 1.2rem); font-weight: 500; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px 18px 54px; cursor: pointer; position: relative; transition: border-color .2s, background .2s; }
+.bf-opt::before { content: ""; position: absolute; left: 20px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border: 2px solid var(--soft); border-radius: 50%; transition: all .2s; }
+.bf-opt:hover { border-color: var(--leaf); }
+.bf-opt[aria-checked="true"] { border-color: var(--leaf); background: var(--leaf-soft); }
+.bf-opt[aria-checked="true"]::before { border-color: var(--leaf); background: var(--leaf); box-shadow: inset 0 0 0 4px var(--leaf-soft); }
+.bf-opt:focus-visible, .bf-scale-btns button:focus-visible, .bf-back:focus-visible { outline: 2px solid var(--forest-2); outline-offset: 2px; }
+.bf-notes { display: block; margin-bottom: clamp(24px, 3vw, 32px); }
+.bf-notes > span:not(.sr-only) { display: block; font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.bf-notes textarea { width: 100%; font: inherit; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; resize: vertical; min-height: 92px; }
+.bf-notes textarea:focus { outline: 2px solid var(--leaf); outline-offset: 1px; border-color: var(--leaf); }
+.bf-scale { border: 0; margin: 0; padding: 0; min-width: 0; }
+.bf-scale legend { padding: 0; margin-bottom: 14px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.5vw, 1.3rem); letter-spacing: -0.015em; line-height: 1.3; }
+.bf-scale-btns { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.bf-scale-btns button { font: inherit; font-weight: 600; font-size: 17px; aspect-ratio: 1; min-height: 40px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 4px; cursor: pointer; transition: all .15s; padding: 0; }
+.bf-scale-btns button:hover { border-color: var(--leaf); }
+.bf-scale-btns button[aria-checked="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.bf-scale-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.bf-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(28px, 4vw, 44px); padding-top: 24px; border-top: 1px solid var(--line); }
+.bf-back { background: none; border: 0; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 8px 0; }
+.bf-back::before { content: "\2190  "; }
+.bf-back:hover { color: var(--ink); }
+@media (max-width: 860px) {
+  .bf-card { padding: 22px 18px 24px; }
+  .bf-qgrid { grid-template-columns: 1fr; gap: 20px; }
+  .bf-qgrid .bf-tree { max-width: 220px; }
+  .bf-scale-btns { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .bf-scale-btns button { aspect-ratio: auto; height: 48px; }
+}
+
+/* Baum mit Zahlen: Ausschnitt ohne die Überschrift im Bild, die aktuelle Zahl leuchtet grün */
+.bf-tree { position: relative; aspect-ratio: 1122 / 1018; overflow: hidden; border-radius: 6px; background: var(--forest); }
+.bf-tree img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; }
+.bf-pin { position: absolute; left: var(--x); top: var(--y); width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0; }
+.bf-pin.on { opacity: 1; border: 3px solid var(--leaf); box-shadow: 0 0 0 4px rgba(255,255,255,.85), 0 0 26px 10px rgba(117, 196, 77, .75); animation: bf-pulse 1.8s var(--ease) infinite; }
+@keyframes bf-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+.bf-tree.glow .bf-pin.on { width: 11%; }
+@media (prefers-reduced-motion: reduce) { .bf-pin.on { animation: none; } .bf-progress-bar { transition: none; } }
+
+/* Auswertung */
+.bf-result { padding-top: clamp(56px, 7vw, 100px); }
+.bf-result-title { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 16ch; outline: none; }
+.bf-result-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+.bf-sum { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+.bf-sum strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(4.4rem, 10vw, 8rem); letter-spacing: -0.05em; line-height: .9; }
+.bf-sum span { font-size: 18px; color: var(--muted); }
+.bf-band { margin: 18px 0 10px; display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -0.02em; line-height: 1.2; background-image: linear-gradient(var(--leaf), var(--leaf)); background-repeat: no-repeat; background-position: 0 92%; background-size: 100% 0.14em; }
+.bf-band-text { font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 30em; margin: 0 0 32px; }
+.bf-bars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.bf-bars li { display: grid; grid-template-columns: 9em 1fr 2em; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.bf-bars .b { height: 8px; background: var(--sand); border-radius: 4px; overflow: hidden; }
+.bf-bars .b i { display: block; height: 100%; background: var(--forest-2); border-radius: 4px; }
+.bf-bars .v { text-align: right; font-weight: 600; }
+.bf-bars li.weak .k, .bf-bars li.weak .v { color: #4f9a2c; font-weight: 600; }
+.bf-bars li.weak .b i { background: var(--leaf); }
+.bf-weak { display: grid; gap: 24px; }
+.bf-weak-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.bf-weak-name { margin: 0 0 10px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.1; color: #4f9a2c; }
+.bf-weak-text p:last-child { font-size: clamp(1.05rem, 1.4vw, 1.2rem); margin: 0; }
+.bf-tip { margin-top: clamp(40px, 5vw, 64px); background: var(--sand); border-left: 3px solid var(--leaf); border-radius: 0 6px 6px 0; padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 36px); }
+.bf-tip p { margin: 0; max-width: 52em; }
+.bf-tip strong { margin-right: 8px; }
+.bf-next { position: relative; overflow: hidden; margin-top: clamp(32px, 4vw, 48px); background: var(--forest); color: #fff; border-radius: 8px; padding: clamp(28px, 5vw, 64px); }
+.bf-next .glow { position: absolute; right: -15%; top: -40%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(117, 196, 77, 0.22), transparent); pointer-events: none; }
+.bf-next .eyebrow { color: rgba(255, 255, 255, 0.62); }
+.bf-next h3 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.08; max-width: 20ch; margin-bottom: 16px; }
+.bf-next-text { color: rgba(255, 255, 255, 0.78); font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 34em; margin: 0; }
+.bf-next .btn-row { margin-top: 32px; position: relative; }
+.bf-next .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.bf-next .btn.ghost:hover { background: rgba(255,255,255,.08); }
+.bf-mailform { position: relative; }
+.bf-mailform .check span { flex: 1; }
+.bf-next .form-error a { color: #fff; }
+.bf-restart { margin: clamp(28px, 3vw, 40px) 0 0; }
+.bf-restart button { background: none; border: 0; font: inherit; font-size: 16px; cursor: pointer; color: var(--muted); padding: 0; }
+@media (max-width: 860px) {
+  .bf-result-grid { grid-template-columns: 1fr; }
+  .bf-weak { grid-template-columns: minmax(0, 1fr); }
+  .bf-weak .bf-tree { max-width: 360px; }
+  .bf-bars li { grid-template-columns: 7.5em 1fr 1.6em; font-size: 15px; }
+}
+
+/* Datenschutz, kurz */
+.bf-privacy { padding: 32px 0; border-top: 1px solid var(--line); }
+.bf-privacy p { margin: 0; font-size: 15px; color: var(--muted); max-width: 60em; }
+.bf-privacy strong { color: var(--ink); margin-right: 8px; }
+
+/* Startseite: Hinweis auf die Baumfragen */
+.bf-teaser .split { align-items: center; }
+.bf-teaser-img { position: relative; aspect-ratio: 1122 / 1018; overflow: hidden; border-radius: 6px; }
+.bf-teaser-img img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; border-radius: 0; }
+.bf-teaser h2 { max-width: 12ch; margin-bottom: 28px; }
+.bf-teaser h2 em { color: var(--leaf); }
+.bf-teaser .lede { color: rgba(255, 255, 255, 0.82); }
+.bf-teaser .trust { color: rgba(255, 255, 255, 0.62); }
+
+/* V6: ein Menüpunkt mehr, auf schmalen Desktops etwas enger */
+@media (min-width: 861px) and (max-width: 1080px) {
+  .header-right, .nav { gap: 20px; }
+  .nav { font-size: 14px; }
+}
