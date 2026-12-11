@@ -5,8 +5,8 @@ const BOOKING_URL = "";
 // Calendly-Kalender für das Anlaufgespräch: Calendlys eigener Baustein, nur der Akzent im Seitengrün.
 const CALENDLY_URL = "https://calendly.com/andreastietz/anlauf?hide_gdpr_banner=1&primary_color=75c44d";
 
-// LinkedIn-Profil: OFFEN, URL fehlt noch. Platzhalter bis Andreas sie schickt.
-const LINKEDIN_URL = "https://www.linkedin.com/";
+// LinkedIn-Profil
+const LINKEDIN_URL = "https://www.linkedin.com/in/andreas-tietz-140300137/";
 
 const bookingHref = BOOKING_URL || (document.getElementById("termin") ? "#termin" : "index.html#termin");
 document.querySelectorAll("[data-book]").forEach((a) => { a.href = bookingHref; });
@@ -205,10 +205,14 @@ document.querySelectorAll("form[data-signup]").forEach((form) => {
   });
 });
 
-// Calendly erst laden, wenn der Terminbereich in die Nähe kommt (offizielles widget.js)
+// Calendly erst nach Klick laden (DSGVO: vorher keine Verbindung zu Calendly).
+// Wer einmal zugestimmt hat, bekommt den Kalender in dieser Sitzung auch auf anderen Seiten direkt.
 const calSlots = [...document.querySelectorAll("[data-calendly]")];
 if (calSlots.length) {
   let script;
+  const CAL_OK = "lr-calendly-ok";
+  const remember = () => { try { sessionStorage.setItem(CAL_OK, "1"); } catch (e) {} };
+  const agreed = () => { try { return sessionStorage.getItem(CAL_OK) === "1"; } catch (e) { return false; } };
   const loadScript = () => script || (script = new Promise((ok, fail) => {
     const s = document.createElement("script");
     s.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -218,6 +222,8 @@ if (calSlots.length) {
   const embed = (slot) => {
     if (slot.dataset.loaded) return;
     slot.dataset.loaded = "1";
+    const consent = slot.querySelector(".cal-consent");
+    if (consent) consent.remove();
     const box = document.createElement("div");
     box.className = "calendly-box";
     slot.prepend(box);
@@ -225,10 +231,15 @@ if (calSlots.length) {
     loadScript().then(() => window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: box, resize: true }))
       .catch(() => { box.remove(); slot.classList.remove("embed"); });
   };
-  const calIo = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { embed(e.target); calIo.unobserve(e.target); } });
-  }, { rootMargin: "800px 0px" });
-  calSlots.forEach((s) => calIo.observe(s));
+  calSlots.forEach((slot) => {
+    if (agreed()) { embed(slot); return; }
+    const c = document.createElement("div");
+    c.className = "cal-consent";
+    c.innerHTML = '<button type="button" class="btn green" data-umami-event="Kalender laden">Termin im Kalender wählen</button>' +
+      '<p>Der Kalender kommt von Calendly. Erst mit dem Klick wird er geladen, dabei gehen Daten an Calendly in den USA. Mehr dazu in der <a href="datenschutz.html#calendly">Datenschutzerklärung</a>.</p>';
+    c.querySelector("button").addEventListener("click", () => { remember(); calSlots.forEach(embed); });
+    slot.prepend(c);
+  });
   // Gebuchter Termin als Umami-Ereignis
   addEventListener("message", (e) => {
     if (e.origin === "https://calendly.com" && e.data && e.data.event === "calendly.event_scheduled" && window.umami) window.umami.track("Anlaufgespräch gebucht");

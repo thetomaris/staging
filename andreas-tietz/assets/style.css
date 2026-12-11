@@ -802,3 +802,16 @@ button.btn:disabled:hover { background: var(--leaf); }
   .header-right, .nav { gap: 20px; }
   .nav { font-size: 14px; }
 }
+
+/* V6.1 · Livegang: Calendly erst nach Klick */
+.cal-consent { display: grid; justify-items: center; gap: 18px; max-width: 34em; }
+.cal-consent p { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, 0.62); }
+.cal-consent a { color: #fff; }
+.calendar-slot:has(.cal-consent) { gap: 20px; }
+
+/* Datenschutz */
+.legal .prose h3 { margin: 28px 0 8px; font-size: 1.1rem; }
+.legal .prose ul { padding-left: 1.2em; }
+
+/* C2: keine Trennstriche in Überschriften. "Familienunternehmens" passt so auch auf 320 px breite Handys */
+@media (max-width: 400px) { .sl-final .mega { font-size: 8.6vw; } }
