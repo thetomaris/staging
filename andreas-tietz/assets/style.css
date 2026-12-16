@@ -815,3 +815,16 @@ button.btn:disabled:hover { background: var(--leaf); }
 
 /* C2: keine Trennstriche in Überschriften. "Familienunternehmens" passt so auch auf 320 px breite Handys */
 @media (max-width: 400px) { .sl-final .mega { font-size: 8.6vw; } }
+
+/* Stimme ohne Foto: grüne Linie statt leerem Kreis */
+.voice figcaption::before { content: ""; width: 32px; height: 2px; background: var(--leaf); flex: none; }
+.voice figcaption:has(.avatar)::before { display: none; }
+
+/* Kalender vor dem Klick: kein gestrichelter Kasten, nur Knopf und eine kleine Zeile */
+.calendar-slot.has-consent { place-items: normal; justify-items: start; border: 0; padding: 0; min-height: 0; display: block; text-align: left; margin-top: clamp(32px, 4vw, 48px); }
+.calendar-slot.has-consent .calendar-fallback { display: none; }
+.cal-consent { justify-items: start; gap: 12px; }
+.cal-consent p { font-size: 13px; color: rgba(255, 255, 255, 0.5); }
+.cal-consent a { color: rgba(255, 255, 255, 0.75); }
+.calendar-slot.has-consent .cal-consent { margin: 0; justify-content: start; }
+.booking .cal-row { margin-top: clamp(32px, 4vw, 48px); }

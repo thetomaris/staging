@@ -224,6 +224,7 @@ if (calSlots.length) {
     slot.dataset.loaded = "1";
     const consent = slot.querySelector(".cal-consent");
     if (consent) consent.remove();
+    slot.classList.remove("has-consent");
     const box = document.createElement("div");
     box.className = "calendly-box";
     slot.prepend(box);
@@ -236,9 +237,10 @@ if (calSlots.length) {
     const c = document.createElement("div");
     c.className = "cal-consent";
     c.innerHTML = '<button type="button" class="btn green" data-umami-event="Kalender laden">Termin im Kalender wählen</button>' +
-      '<p>Der Kalender kommt von Calendly. Erst mit dem Klick wird er geladen, dabei gehen Daten an Calendly in den USA. Mehr dazu in der <a href="datenschutz.html#calendly">Datenschutzerklärung</a>.</p>';
+      '<p>Lädt den Kalender von Calendly · <a href="datenschutz.html#calendly">Datenschutz</a></p>';
     c.querySelector("button").addEventListener("click", () => { remember(); calSlots.forEach(embed); });
     slot.prepend(c);
+    slot.classList.add("has-consent");
   });
   // Gebuchter Termin als Umami-Ereignis
   addEventListener("message", (e) => {
