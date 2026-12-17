@@ -529,3 +529,5 @@ button.btn{cursor:pointer;font:inherit;font-family:var(--head);font-weight:500;f
 .opt-nosub .note .kl-sub{display:none}
 .chair-b{display:none}
 .opt-chair .chair-a{display:none}.opt-chair .chair-b{display:inline}
+/* 12-15 feedback: hint above the engagement line on How I work */
+.arc3-hint{margin-top:10px;font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
