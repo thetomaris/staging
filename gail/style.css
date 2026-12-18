@@ -531,3 +531,6 @@ button.btn{cursor:pointer;font:inherit;font-family:var(--head);font-weight:500;f
 .opt-chair .chair-a{display:none}.opt-chair .chair-b{display:inline}
 /* 12-15 feedback: hint above the engagement line on How I work */
 .arc3-hint{margin-top:10px;font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+/* 12-18: engagement title was clipped on How I work in shorter windows: pin to top, scale chart */
+.motion .arc3 .stick{align-items:flex-start;padding-top:clamp(16px,4vh,48px)}
+@media(max-height:920px){.motion .arc3-chart{margin-top:12px}.motion .arc3 svg{max-height:34vh}.motion .arc3-phase{margin-top:8px}}

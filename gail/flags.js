@@ -14,10 +14,9 @@ window.KI_FLAGS = {
   mobileSnap:     false, // 16  mobile: one idea per screen, scroll snapping, reading-time markers
   klineB:         false, // Kinetic Insights line, variant B (default is A)
   klineC:         false, // Kinetic Insights line, variant C (wins over B)
-  noSubline:      false, // hide the sub line under the Kinetic Insights line
-  chairAlt:       false  // "I've led teams and made the kinds of decisions you face today." instead of "I have sat in your chair."
+  noSubline:      false  // hide the sub line under the Kinetic Insights line
 };
-window.KI_CLASS = {heroWords:'opt-words',boardroomStory:'opt-boardroom',cursor:'opt-cursor',sitBack:'opt-sitback',network:'opt-network',texture:'opt-texture',heroObject:'opt-heroobject',kMotion:'opt-k',mobileSnap:'opt-snap',klineB:'opt-kl-b',klineC:'opt-kl-c',noSubline:'opt-nosub',chairAlt:'opt-chair'};
+window.KI_CLASS = {heroWords:'opt-words',boardroomStory:'opt-boardroom',cursor:'opt-cursor',sitBack:'opt-sitback',network:'opt-network',texture:'opt-texture',heroObject:'opt-heroobject',kMotion:'opt-k',mobileSnap:'opt-snap',klineB:'opt-kl-b',klineC:'opt-kl-c',noSubline:'opt-nosub'};
 (function(){
   var d=document.documentElement, F=window.KI_FLAGS, C=window.KI_CLASS, ss=null;
   d.classList.remove('no-js'); d.classList.add('js');

@@ -38,7 +38,7 @@ Switch with `?opt=` or the `?review` panel, like the options above.
 | `klineB` | A: "Kinetic Insights: the science behind better decisions." | B: "Kinetic Insights: from impulse to action, with a choice in between." |
 | `klineC` | A | C: "Kinetic Insights: insights from the science of the whole self, so you choose your response before you act." (wins over B) |
 | `noSubline` | Sub line shown: "Notice what is happening now, before you take action." | Sub line hidden |
-| `chairAlt` | "I have sat in your chair." | "I've led teams and made the kinds of decisions you face today." |
+
 
 Once Gail decides, write the chosen text into the HTML and remove the flag.
 
